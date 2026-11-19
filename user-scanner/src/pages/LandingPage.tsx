@@ -3,15 +3,16 @@ import {
   Store, Users, Star, 
   Sparkles, ChefHat, Receipt, BellRing, UtensilsCrossed, 
   MonitorSmartphone, ShieldCheck, Zap as ZapIcon,
-  ChevronDown, Play, Pause, BarChart3, TrendingUp,
-  Menu, X
+  ChevronDown, BarChart3, TrendingUp,
+  Menu, X, Clock, Leaf, Smartphone, Wifi, CreditCard,
+  Building2, Coffee, Quote, Timer, ClipboardList,
+  Globe, Tags, Filter
 } from "lucide-react";
 import { useState } from "react";
 
 export function LandingPage() {
   const [activeTab, setActiveTab] = useState('admin');
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -28,19 +29,19 @@ export function LandingPage() {
     admin: {
       title: "Control Everything",
       description: "Get a bird's eye view of your entire restaurant. Manage your menu, generate QR codes, and view real-time analytics from a single dashboard.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+      image: "/landing/dashboard.jpg",
       features: ["Live Table Tracking", "Instant Bill Generation", "Menu Management"]
     },
     waiter: {
       title: "Empower Your Staff",
       description: "Waiters receive instant notifications when tables need assistance or place orders, allowing them to provide blazing fast service without manual note-taking.",
-      image: "https://images.unsplash.com/photo-1590846406792-0adc7f928a18?q=80&w=800&auto=format&fit=crop",
+      image: "/landing/waiter.jpg",
       features: ["Real-time Alerts", "One-tap Status Updates", "Direct Order Injection"]
     },
     customer: {
       title: "Delight Your Guests",
       description: "Customers scan a QR code to access a beautiful, interactive digital menu. They can filter by dietary preferences, apply coupons, and order directly from their phone.",
-      image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop",
+      image: "/landing/dining.jpg",
       features: ["No App Download Required", "Live Cart & Checkout", "Dietary Filters"]
     }
   };
@@ -176,105 +177,89 @@ export function LandingPage() {
             </div>
 
             {/* Right Visual Composition */}
-            <div className="mt-16 lg:mt-0 lg:col-span-7 relative h-[500px] sm:h-[600px] hidden md:block w-full ml-auto group">
-              <svg className="absolute inset-0 w-full h-full" style={{ left: '10%' }} fill="none" viewBox="0 0 600 600">
-                <path d="M 220 220 Q 280 280 320 280 T 420 320" stroke="url(#line-grad)" strokeWidth="1.5" className="opacity-60" />
-                <path d="M 120 400 Q 180 380 200 320 T 220 220" stroke="url(#line-grad)" strokeWidth="1.5" className="opacity-40" />
-                <defs>
-                  <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#8B5CF6" />
-                    <stop offset="100%" stopColor="#F26B3A" />
-                  </linearGradient>
-                </defs>
-              </svg>
+            <div className="mt-16 lg:mt-0 lg:col-span-7 relative h-[540px] sm:h-[620px] hidden md:block w-full ml-auto">
+              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#F26B3A]/15 via-transparent to-[#8B5CF6]/15 blur-3xl pointer-events-none" />
 
-              <div className="absolute top-[45%] left-[55%] transform -translate-x-1/2 -translate-y-1/2 w-[300px] bg-white rounded-[32px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.15)] shadow-[#F26B3A]/5 border-[6px] border-white overflow-hidden z-20 transition-transform duration-500 hover:scale-[1.02]">
-                <div className="bg-[#111827] text-white p-5 rounded-t-[26px] h-full min-h-[360px] flex flex-col relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#8B5CF6]/20 to-transparent rounded-full blur-2xl transform translate-x-10 -translate-y-10"></div>
-                  
-                  <div className="flex justify-between items-center mb-6 relative z-10">
-                    <span className="text-sm font-semibold tracking-wide">Ongoing Orders</span>
-                    <div className="w-8 h-6 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20 transition-colors">
-                      <div className="flex gap-1">
-                        <div className="w-1 h-1 bg-white rounded-full" />
-                        <div className="w-1 h-1 bg-white rounded-full" />
-                        <div className="w-1 h-1 bg-white rounded-full" />
-                      </div>
+              {/* Phone: guest QR menu */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[270px] bg-[#111827] rounded-[36px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)] border-[8px] border-[#111827] overflow-hidden z-20">
+                <div className="bg-[#fcf8f6] rounded-[28px] overflow-hidden h-[460px] flex flex-col">
+                  <div className="px-4 pt-3 pb-2 bg-white border-b border-gray-100">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[10px] font-bold text-[#6B7280]">Table 4 · QR Menu</span>
+                      <span className="text-[10px] font-bold text-[#F26B3A]">Live</span>
                     </div>
+                    <p className="text-sm font-extrabold text-[#111827]">Smart Menu Kitchen</p>
+                    <div className="mt-2 h-8 rounded-xl bg-gray-100 flex items-center px-3 text-[11px] text-[#9CA3AF] font-semibold">Search dishes...</div>
                   </div>
-
-                  <div className="space-y-4 relative z-10 flex-1">
-                    <div className="w-full flex items-center justify-center h-20 mb-4 cursor-pointer" onClick={() => setIsPlaying(!isPlaying)}>
-                      <div className="flex items-center gap-1 h-10 relative group-hover:scale-105 transition-transform">
-                        {[40, 20, 60, 100, 50, 30, 80, 40, 60, 20, 70, 40, 90, 50, 30, 100, 60, 40].map((h, i) => (
-                          <div key={i} className={`w-1 rounded-full transition-all duration-300 ${i % 3 === 0 ? 'bg-[#F26B3A]' : 'bg-white/40'} ${isPlaying ? 'animate-pulse' : ''}`} style={{ height: `${h}%`, animationDelay: `${i * 0.1}s` }}></div>
-                        ))}
+                  <div className="flex-1 p-3 space-y-3 overflow-hidden">
+                    {[
+                      { img: "/landing/food-bowl.jpg", name: "Garden Bowl", price: "$12" },
+                      { img: "/landing/pizza.jpg", name: "Wood-fired Pizza", price: "$16" },
+                      { img: "/landing/pasta.jpg", name: "Truffle Pasta", price: "$18" },
+                    ].map((dish) => (
+                      <div key={dish.name} className="flex gap-3 bg-white rounded-2xl p-2 shadow-sm border border-gray-100">
+                        <img src={dish.img} alt={dish.name} className="w-14 h-14 rounded-xl object-cover" />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-bold text-[#111827] truncate">{dish.name}</p>
+                          <p className="text-[10px] text-[#6B7280]">Veg · Popular</p>
+                          <p className="text-xs font-extrabold text-[#F26B3A] mt-0.5">{dish.price}</p>
+                        </div>
                       </div>
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs font-semibold text-white/50 mb-2">
-                      <span>00:15</span>
-                      <div className="flex-1 border-t border-white/20 mx-3 border-dashed"></div>
-                      <span className="text-white/80">05:45</span>
-                      <div className="flex-1 border-t border-white/20 mx-3 border-dashed"></div>
-                      <span>10:15</span>
-                    </div>
-
-                    <div className="flex items-center gap-2 bg-white/5 rounded-full p-2 border border-white/10 mt-6 backdrop-blur-sm cursor-pointer hover:bg-white/10 transition-colors">
-                      <div className="w-6 h-6 rounded-full bg-[#F26B3A] flex items-center justify-center shadow-lg shadow-[#F26B3A]/30">
-                        {isPlaying ? <Pause className="w-3 h-3 text-white fill-current" /> : <Play className="w-3 h-3 text-white fill-current" />}
-                      </div>
-                      <span className="text-xs font-bold text-white">00:05:39</span>
-                      <div className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-[#a268f7]">
-                        <Sparkles className="w-3 h-3" />
-                        Live Status
-                      </div>
-                    </div>
+                    ))}
                   </div>
-                </div>
-
-                <div className="absolute top-[60%] left-[-30px] w-[260px] bg-white rounded-3xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] p-5 border border-[#F3F4F6] z-30 transform hover:-translate-y-2 transition-transform cursor-pointer">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-200 border border-gray-100">
-                      <img src="https://i.pravatar.cc/100?img=11" alt="avatar" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[13px] font-bold text-[#111827]">Waiter Joe</span>
-                      <span className="text-[10px] font-bold text-white bg-gradient-to-r from-[#F26B3A] to-orange-400 px-2 py-0.5 rounded-full shadow-sm shadow-orange-400/30">Table 4</span>
-                    </div>
+                  <div className="mx-3 mb-3 rounded-2xl bg-[#111827] text-white px-4 py-3 flex items-center justify-between">
+                    <span className="text-xs font-bold">2 items in cart</span>
+                    <span className="text-xs font-extrabold text-[#F26B3A]">$28 →</span>
                   </div>
-                  <p className="text-[15px] text-[#111827] font-semibold leading-snug group-hover:text-[#F26B3A] transition-colors">
-                    Table 4 requested water and extra napkins.
-                  </p>
                 </div>
               </div>
 
-              <div className="absolute top-[15%] left-[5%] w-[160px] h-[100px] bg-white rounded-[24px] shadow-xl border border-gray-100/50 z-10 overflow-hidden transform hover:-translate-y-2 hover:scale-105 transition-all duration-300 cursor-pointer">
-                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=300&auto=format&fit=crop" alt="Customer" className="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity" />
+              {/* Scan QR card */}
+              <div className="absolute top-[10%] left-[2%] w-[150px] bg-white rounded-3xl shadow-xl border border-gray-100 p-3 z-30 hover:-translate-y-1 transition-transform">
+                <div className="w-full aspect-square rounded-2xl bg-[#111827] flex items-center justify-center mb-2">
+                  <QrCode className="w-16 h-16 text-white" />
+                </div>
+                <p className="text-[11px] font-extrabold text-[#111827] text-center">Scan table QR</p>
+                <p className="text-[9px] text-[#6B7280] text-center font-semibold">No app needed</p>
               </div>
 
-              <div className="absolute top-[8%] right-[12%] bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-3 border border-gray-100 z-10 cursor-default hover:scale-105 transition-transform">
+              {/* Dining photo */}
+              <div className="absolute top-[6%] right-[4%] w-[148px] h-[96px] bg-white rounded-[22px] shadow-xl border-4 border-white overflow-hidden z-10 hover:scale-105 transition-transform">
+                <img src="/landing/dining.jpg" alt="Guests dining with digital menu" className="w-full h-full object-cover" />
+              </div>
+
+              {/* Rating */}
+              <div className="absolute top-[26%] right-[0%] bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-3 border border-gray-100 z-30">
                 <div className="w-6 h-6 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F26B3A] flex items-center justify-center shadow-md shadow-[#F26B3A]/30">
                   <Star className="w-3 h-3 text-white fill-current" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-sm font-extrabold text-[#111827]">5.0 / 5.0</span>
-                  </div>
-                  <span className="text-[9px] font-bold text-[#9CA3AF] tracking-wide">#1 Rated • 6,000+ Reviews</span>
+                  <span className="text-sm font-extrabold text-[#111827]">5.0 / 5.0</span>
+                  <p className="text-[9px] font-bold text-[#9CA3AF] tracking-wide">#1 Rated · 6,000+ Reviews</p>
                 </div>
               </div>
 
-              <div className="absolute top-[25%] right-[0%] w-[120px] h-[80px] bg-white rounded-[20px] shadow-lg border border-gray-100/50 z-10 overflow-hidden hover:rotate-2 hover:scale-105 transition-all cursor-pointer">
-                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=300&auto=format&fit=crop" alt="Customer" className="w-full h-full object-cover opacity-90" />
+              {/* Restaurant floor */}
+              <div className="absolute bottom-[18%] right-[2%] w-[140px] h-[88px] bg-white rounded-[22px] shadow-xl border-4 border-white overflow-hidden z-10 hover:-rotate-2 hover:scale-105 transition-all">
+                <img src="/landing/restaurant.jpg" alt="Restaurant floor" className="w-full h-full object-cover" />
               </div>
 
-              <div className="absolute bottom-[20%] right-[5%] w-[150px] h-[90px] bg-white rounded-[24px] shadow-lg border border-gray-100/50 z-10 overflow-hidden hover:-rotate-2 hover:scale-105 transition-all cursor-pointer">
-                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=300&auto=format&fit=crop" alt="Customer" className="w-full h-full object-cover opacity-90" />
+              {/* Waiter alert — outside overflow so it is not clipped */}
+              <div className="absolute bottom-[12%] left-[0%] w-[230px] bg-white rounded-3xl shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] p-4 border border-[#F3F4F6] z-30 hover:-translate-y-1 transition-transform">
+                <div className="flex items-center gap-3 mb-2">
+                  <img src="/landing/waiter.jpg" alt="Waiter" className="w-9 h-9 rounded-full object-cover border border-gray-100" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-[13px] font-bold text-[#111827]">Waiter Joe</span>
+                    <span className="text-[10px] font-bold text-white bg-gradient-to-r from-[#F26B3A] to-orange-400 px-2 py-0.5 rounded-full">Table 4</span>
+                  </div>
+                </div>
+                <p className="text-[13px] text-[#111827] font-semibold leading-snug">New QR order: Pizza + Garden Bowl</p>
               </div>
 
-              <div className="absolute bottom-[25%] left-[10%] w-[160px] h-[100px] bg-white rounded-[24px] shadow-xl border border-gray-100/50 z-10 overflow-hidden transform hover:-translate-y-1 hover:scale-105 transition-all cursor-pointer">
-                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=300&auto=format&fit=crop" alt="Customer" className="w-full h-full object-cover opacity-90" />
+              {/* Live admin chip */}
+              <div className="absolute top-[48%] left-[2%] bg-[#111827] text-white rounded-2xl px-3 py-2 shadow-xl z-30 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+                <span className="text-[10px] font-bold">8 live tickets</span>
               </div>
             </div>
           </div>
@@ -357,6 +342,66 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Ecosystem Section */}
+      <section id="ecosystem" className="py-24 bg-[#fdfaf8] border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-[#F26B3A] font-bold tracking-wide uppercase text-sm mb-3">Ecosystem</h2>
+            <h3 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111827] mb-4 sm:mb-6 tracking-tight">Three apps. One live dining floor.</h3>
+            <p className="text-lg text-[#6B7280]">
+              Smart Menu connects the owner dashboard, waiter handhelds, and the guest QR menu so every table, ticket, and bill stays in sync — without paper pads or shouting across the kitchen.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#F26B3A]/20 transition-all group">
+              <div className="w-14 h-14 rounded-2xl bg-[#F26B3A]/10 text-[#F26B3A] flex items-center justify-center mb-6 group-hover:bg-[#F26B3A] group-hover:text-white transition-colors">
+                <LayoutDashboard className="w-7 h-7" />
+              </div>
+              <h4 className="text-xl font-extrabold text-[#111827] mb-3">Admin command center</h4>
+              <p className="text-[#4B5563] leading-relaxed mb-6">
+                Owners see occupancy, live tickets, menu stock, staff roles, and table QR codes from one screen. Pause an item when it sells out, reprint a table QR, or close a bill without leaving the floor map.
+              </p>
+              <ul className="space-y-3 text-sm font-semibold text-[#111827]">
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A] mt-0.5 flex-shrink-0" /> Real-time table occupancy and ticket timers</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A] mt-0.5 flex-shrink-0" /> Menu, prices, and 86-lists updated instantly</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A] mt-0.5 flex-shrink-0" /> Role-based access for managers vs owners</li>
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#3B82F6]/20 transition-all group">
+              <div className="w-14 h-14 rounded-2xl bg-[#3B82F6]/10 text-[#3B82F6] flex items-center justify-center mb-6 group-hover:bg-[#3B82F6] group-hover:text-white transition-colors">
+                <BellRing className="w-7 h-7" />
+              </div>
+              <h4 className="text-xl font-extrabold text-[#111827] mb-3">Waiter handheld</h4>
+              <p className="text-[#4B5563] leading-relaxed mb-6">
+                Servers get a ping the moment a guest orders, requests water, or asks for the bill. They tap ticket states from pending to served, and can still inject a verbal add-on into the same digital cart.
+              </p>
+              <ul className="space-y-3 text-sm font-semibold text-[#111827]">
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#3B82F6] mt-0.5 flex-shrink-0" /> Instant alerts for new orders and service calls</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#3B82F6] mt-0.5 flex-shrink-0" /> One-tap pending → preparing → served</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#3B82F6] mt-0.5 flex-shrink-0" /> Verbal items land on the same table cart</li>
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#EC4899]/20 transition-all group">
+              <div className="w-14 h-14 rounded-2xl bg-[#EC4899]/10 text-[#EC4899] flex items-center justify-center mb-6 group-hover:bg-[#EC4899] group-hover:text-white transition-colors">
+                <QrCode className="w-7 h-7" />
+              </div>
+              <h4 className="text-xl font-extrabold text-[#111827] mb-3">Guest QR web menu</h4>
+              <p className="text-[#4B5563] leading-relaxed mb-6">
+                Diners scan the table code and open a fast mobile site — no app store, no account required. They browse photos, filter for dietary needs, apply coupons, and send the order straight to the kitchen.
+              </p>
+              <ul className="space-y-3 text-sm font-semibold text-[#111827]">
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#EC4899] mt-0.5 flex-shrink-0" /> Camera scan opens the menu in seconds</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#EC4899] mt-0.5 flex-shrink-0" /> Live cart, modifiers, and coupon codes</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="w-4 h-4 text-[#EC4899] mt-0.5 flex-shrink-0" /> Call waiter or request bill from the phone</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Interactive "How it Works" Section */}
       <section id="how-it-works" className="py-24 bg-[#fdfaf8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -415,14 +460,65 @@ export function LandingPage() {
                   ))}
                 </ul>
               </div>
-              <div className="relative h-[250px] sm:h-[400px] lg:h-auto bg-gray-100 overflow-hidden group">
+              <div className="relative h-[280px] sm:h-[420px] lg:h-auto lg:min-h-[480px] bg-[#111827] overflow-hidden group">
                 <img 
                   key={`${activeTab}-img`}
                   src={(tabs as any)[activeTab].image} 
-                  alt={activeTab}
-                  className="absolute inset-0 w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110 animate-pop-in"
+                  alt={activeTab === 'admin' ? 'Admin dashboard' : activeTab === 'waiter' ? 'Waiter taking orders' : 'Guests dining with QR menu'}
+                  className="absolute inset-0 w-full h-full object-cover opacity-50 transform transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+                {activeTab === 'admin' && (
+                  <div className="absolute inset-4 sm:inset-8 flex flex-col justify-end gap-3">
+                    <div className="bg-white/95 backdrop-blur rounded-2xl p-4 shadow-xl">
+                      <p className="text-[11px] font-bold text-[#F26B3A] mb-2">ADMIN · LIVE FLOOR</p>
+                      <div className="grid grid-cols-3 gap-2">
+                        {['T1 Seated', 'T4 Ordering', 'T7 Bill'].map((t) => (
+                          <div key={t} className="rounded-xl bg-[#fcf8f6] px-2 py-3 text-center">
+                            <p className="text-[10px] font-extrabold text-[#111827]">{t}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <img src="/landing/phone-qr.jpg" alt="Checkout on phone" className="w-28 h-20 object-cover rounded-2xl border-4 border-white shadow-lg self-end" />
+                  </div>
+                )}
+
+                {activeTab === 'waiter' && (
+                  <div className="absolute inset-4 sm:inset-8 flex flex-col justify-end gap-3">
+                    <div className="bg-white rounded-2xl p-4 shadow-xl max-w-sm">
+                      <div className="flex items-center gap-3 mb-3">
+                        <img src="/landing/waiter.jpg" alt="Waiter" className="w-10 h-10 rounded-full object-cover" />
+                        <div>
+                          <p className="text-sm font-extrabold text-[#111827]">Table 4 · New ticket</p>
+                          <p className="text-[11px] text-[#6B7280]">Pizza, Garden Bowl · now</p>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <span className="text-[10px] font-bold bg-[#3B82F6]/10 text-[#3B82F6] px-2 py-1 rounded-full">Pending</span>
+                        <span className="text-[10px] font-bold bg-gray-100 text-[#6B7280] px-2 py-1 rounded-full">Preparing</span>
+                        <span className="text-[10px] font-bold bg-gray-100 text-[#6B7280] px-2 py-1 rounded-full">Served</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'customer' && (
+                  <div className="absolute inset-4 sm:inset-8 flex items-end justify-between gap-3">
+                    <div className="flex gap-2">
+                      <img src="/landing/food-bowl.jpg" alt="Garden bowl" className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-white shadow-lg" />
+                      <img src="/landing/pizza.jpg" alt="Pizza" className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-white shadow-lg mt-4" />
+                    </div>
+                    <div className="bg-white rounded-2xl p-3 shadow-xl w-40">
+                      <div className="flex items-center gap-2 mb-2">
+                        <QrCode className="w-8 h-8 text-[#111827]" />
+                        <p className="text-[11px] font-extrabold text-[#111827]">Scan & order</p>
+                      </div>
+                      <p className="text-[10px] text-[#6B7280] font-medium">Cart · 2 items · $28</p>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -435,7 +531,7 @@ export function LandingPage() {
           <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
             <div className="relative group cursor-pointer">
               <div className="relative rounded-3xl shadow-2xl bg-white border border-[#E5E7EB] overflow-hidden p-2 z-20 transform transition-transform duration-500 group-hover:rotate-1">
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Admin Dashboard" className="rounded-2xl w-full h-[250px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src="/landing/dashboard.jpg" alt="Admin Dashboard" className="rounded-2xl w-full h-[250px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-[#F26B3A]/20 to-[#8B5CF6]/20 blur-3xl z-10 rounded-full group-hover:bg-[#F26B3A]/30 transition-colors duration-500"></div>
             </div>
@@ -509,9 +605,261 @@ export function LandingPage() {
             </div>
             <div className="relative lg:order-2 order-1 group cursor-pointer">
               <div className="relative rounded-3xl shadow-2xl bg-white border border-[#E5E7EB] overflow-hidden p-2 z-20 transform transition-transform duration-500 group-hover:-rotate-1">
-                <img src="https://images.unsplash.com/photo-1590846406792-0adc7f928a18?q=80&w=800&auto=format&fit=crop" alt="Waiter App" className="rounded-2xl w-full h-[250px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src="/landing/waiter.jpg" alt="Waiter App" className="rounded-2xl w-full h-[250px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-[#3B82F6]/20 to-[#10B981]/20 blur-3xl z-10 rounded-full group-hover:bg-[#3B82F6]/30 transition-colors duration-500"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Deep Dive 3: Customer QR */}
+      <section className="py-24 bg-white overflow-hidden border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+            <div className="relative group cursor-pointer">
+              <div className="relative rounded-3xl shadow-2xl bg-white border border-[#E5E7EB] overflow-hidden p-2 z-20 transform transition-transform duration-500 group-hover:rotate-1">
+                <img src="/landing/dining.jpg" alt="Guest QR menu" className="rounded-2xl w-full h-[250px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-[#EC4899]/20 to-[#8B5CF6]/20 blur-3xl z-10 rounded-full group-hover:bg-[#EC4899]/30 transition-colors duration-500"></div>
+            </div>
+            <div className="mt-12 lg:mt-0">
+              <div className="w-12 h-12 rounded-xl bg-[#EC4899]/10 flex items-center justify-center mb-6">
+                <Smartphone className="w-6 h-6 text-[#EC4899]" />
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] mb-4 sm:mb-6 tracking-tight">A menu guests actually enjoy using</h3>
+              <p className="text-lg text-[#6B7280] mb-8">
+                The QR experience is built for hungry people at a noisy table — large photos, clear prices, dietary filters, and a cart that stays with the table until they check out. No PDF scans, no waiting for a printed menu, no “we’re out of that” after they have already decided.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex gap-4 p-4 rounded-2xl hover:bg-[#fcf8f6] transition-colors border border-transparent hover:border-[#EC4899]/10 cursor-pointer">
+                  <div className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Filter className="w-5 h-5 text-[#EC4899]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827]">Dietary filters that work</h5>
+                    <p className="text-sm text-[#4B5563]">Guests can hide dishes that are not veg, vegan, gluten-free, or nut-safe so the whole table can browse without asking the waiter ten times.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 p-4 rounded-2xl hover:bg-[#fcf8f6] transition-colors border border-transparent hover:border-[#EC4899]/10 cursor-pointer">
+                  <div className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Tags className="w-5 h-5 text-[#EC4899]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827]">Coupons at checkout</h5>
+                    <p className="text-sm text-[#4B5563]">Run lunch offers, first-visit codes, or weekday specials. Guests apply a coupon on their phone; the admin dashboard tracks redemptions.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 p-4 rounded-2xl hover:bg-[#fcf8f6] transition-colors border border-transparent hover:border-[#EC4899]/10 cursor-pointer">
+                  <div className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Globe className="w-5 h-5 text-[#EC4899]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827]">No download, any phone</h5>
+                    <p className="text-sm text-[#4B5563]">The menu opens in Safari, Chrome, or any camera QR reader. Tourists and regulars get the same fast web app without installing anything.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Guest journey */}
+      <section id="journey" className="py-24 bg-[#fdfaf8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-[#F26B3A] font-bold tracking-wide uppercase text-sm mb-3">From scan to served</h2>
+            <h3 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111827] mb-4 sm:mb-6 tracking-tight">What a table actually looks like</h3>
+            <p className="text-lg text-[#6B7280]">
+              Smart Menu is not a static PDF. It is the full path from sitting down to paying — with the kitchen, waiter, and manager seeing the same ticket in real time.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {[
+              { step: "01", icon: QrCode, title: "Scan the table", body: "Each table has its own QR. The guest lands on that table’s session so orders never mix with Table 12 next door." },
+              { step: "02", icon: ClipboardList, title: "Browse & filter", body: "Photos, prices, spice levels, and dietary tags. Sold-out dishes disappear the moment the kitchen 86s them." },
+              { step: "03", icon: Receipt, title: "Cart & send", body: "The table shares one cart. They send starters first, then mains — each round appears as a live ticket for staff." },
+              { step: "04", icon: BellRing, title: "Staff notified", body: "Waiters get an alert, update status as food leaves the pass, and can add a verbal extra without a second notepad." },
+              { step: "05", icon: CreditCard, title: "Bill & close", body: "Guests request the bill from the phone. Managers close the table from the dashboard when payment is complete." }
+            ].map((item) => (
+              <div key={item.step} className="bg-white rounded-3xl p-6 border border-gray-100 hover:border-[#F26B3A]/20 hover:shadow-lg transition-all">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-[#F26B3A]/10 text-[#F26B3A] flex items-center justify-center">
+                    <item.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-black tracking-widest text-[#9CA3AF]">{item.step}</span>
+                </div>
+                <h4 className="font-extrabold text-[#111827] mb-2">{item.title}</h4>
+                <p className="text-sm text-[#4B5563] leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Venues */}
+      <section className="py-24 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-[#F26B3A] font-bold tracking-wide uppercase text-sm mb-3">Who it is for</h2>
+            <h3 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111827] mb-4 sm:mb-6 tracking-tight">Built for busy floors, not just cafés</h3>
+            <p className="text-lg text-[#6B7280]">
+              Whether you run ten tables or a hotel all-day dining room, the same ecosystem scales: unique QRs per table, unlimited staff on Pro, and a guest menu that does not require training.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-8 rounded-3xl bg-[#fcf8f6] border border-transparent hover:border-[#F26B3A]/15 hover:bg-white hover:shadow-lg transition-all">
+              <Coffee className="w-8 h-8 text-[#F26B3A] mb-5" />
+              <h4 className="text-lg font-extrabold text-[#111827] mb-2">Cafés & bakeries</h4>
+              <p className="text-sm text-[#4B5563] leading-relaxed">Skip the queue at the counter. Guests order pastries and coffee from the table while you keep a short staff list on the Basic plan.</p>
+            </div>
+            <div className="p-8 rounded-3xl bg-[#fcf8f6] border border-transparent hover:border-[#F26B3A]/15 hover:bg-white hover:shadow-lg transition-all">
+              <UtensilsCrossed className="w-8 h-8 text-[#F26B3A] mb-5" />
+              <h4 className="text-lg font-extrabold text-[#111827] mb-2">Casual restaurants</h4>
+              <p className="text-sm text-[#4B5563] leading-relaxed">Peak hours used to mean lost tickets. Live orders and waiter alerts cut the 15 minutes guests typically wait just to place food.</p>
+            </div>
+            <div className="p-8 rounded-3xl bg-[#fcf8f6] border border-transparent hover:border-[#F26B3A]/15 hover:bg-white hover:shadow-lg transition-all">
+              <Building2 className="w-8 h-8 text-[#F26B3A] mb-5" />
+              <h4 className="text-lg font-extrabold text-[#111827] mb-2">Hotels & room service</h4>
+              <p className="text-sm text-[#4B5563] leading-relaxed">Print QRs for in-room dining or poolside. The same admin tools track occupancy-style table sessions and close bills from one desk.</p>
+            </div>
+            <div className="p-8 rounded-3xl bg-[#fcf8f6] border border-transparent hover:border-[#F26B3A]/15 hover:bg-white hover:shadow-lg transition-all">
+              <Star className="w-8 h-8 text-[#F26B3A] mb-5" />
+              <h4 className="text-lg font-extrabold text-[#111827] mb-2">Fine dining & bars</h4>
+              <p className="text-sm text-[#4B5563] leading-relaxed">Keep the human service. Guests still call the waiter from the phone; staff inject wine or specials into the digital cart so the kitchen never misses a course.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Operations detail */}
+      <section className="py-24 bg-[#fdfaf8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:grid lg:grid-cols-2 lg:gap-20 items-start">
+            <div>
+              <h2 className="text-[#F26B3A] font-bold tracking-wide uppercase text-sm mb-3">Operations</h2>
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] mb-6 tracking-tight">What you stop doing on day one</h3>
+              <p className="text-lg text-[#6B7280] mb-10">
+                Most restaurants do not need another printer — they need fewer mistakes between the guest, the pad, and the pass. Smart Menu removes the translation layer.
+              </p>
+              <div className="space-y-8">
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <Timer className="w-6 h-6 text-[#F26B3A]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827] mb-1">Faster table turns</h5>
+                    <p className="text-sm text-[#4B5563] leading-relaxed">Ordering starts as soon as guests sit. Combined with live bill requests, venues report about 15 minutes saved per table and up to 30% more covers on busy nights.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <Leaf className="w-6 h-6 text-[#10B981]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827] mb-1">Menus that stay current</h5>
+                    <p className="text-sm text-[#4B5563] leading-relaxed">Change a price or hide a dish from the admin app. Every QR on the floor updates immediately — no reprinting laminated cards or arguing over last week’s specials.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <Wifi className="w-6 h-6 text-[#8B5CF6]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827] mb-1">Phones you already own</h5>
+                    <p className="text-sm text-[#4B5563] leading-relaxed">Admin and waiter apps run on modern iOS and Android. Guests use their own cameras. You do not buy kiosks, scanners, or a new POS just to digitize the menu.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-gray-100 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <ShieldCheck className="w-6 h-6 text-[#3B82F6]" />
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-[#111827] mb-1">Staff you can trust with roles</h5>
+                    <p className="text-sm text-[#4B5563] leading-relaxed">Give waiters the floor view and keep billing, menu edits, and QR generation for managers. Enterprise adds multi-location and API hooks when you outgrow a single kitchen.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-12 lg:mt-0 space-y-4">
+              <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+                <Clock className="w-8 h-8 text-[#F26B3A] mb-4" />
+                <h4 className="text-xl font-extrabold text-[#111827] mb-3">Live in under 30 minutes</h4>
+                <p className="text-[#4B5563] leading-relaxed mb-6">
+                  Add dishes and photos, generate a QR per table, invite two staff accounts, and take the first order. The 31-day trial needs no card. Cancel anytime if it is not a fit.
+                </p>
+                <ul className="space-y-3 text-sm font-semibold text-[#111827]">
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A]" /> Upload menu items and categories</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A]" /> Print or display unique table QRs</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A]" /> Train staff on three ticket states</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#F26B3A]" /> Open the floor and watch live status</li>
+                </ul>
+              </div>
+              <div className="bg-[#111827] rounded-3xl p-8 text-white">
+                <h4 className="text-xl font-extrabold mb-3">What guests still need from you</h4>
+                <p className="text-gray-300 leading-relaxed text-sm">
+                  Hospitality stays human. Smart Menu handles the ticket; your team still greets the table, recommends a dish, and runs food. Guests can ping “need water” so servers spend time on service, not transcribing orders.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-[#F26B3A] font-bold tracking-wide uppercase text-sm mb-3">Stories from the floor</h2>
+            <h3 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#111827] mb-4 sm:mb-6 tracking-tight">Why teams keep Smart Menu after the trial</h3>
+            <p className="text-lg text-[#6B7280]">
+              Owners care about revenue and control. Waiters care about fewer mistakes. Guests care that the menu is readable and the food arrives as ordered.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-[#fcf8f6] rounded-3xl p-8 border border-gray-100">
+              <Quote className="w-8 h-8 text-[#F26B3A] mb-6" />
+              <p className="text-[#111827] font-medium leading-relaxed mb-6">
+                “Saturday lunch used to be chaos — three pads, one missed vegan note, and a table waiting 20 minutes just to order. Now they scan, we cook, and I can see every ticket from the back office.”
+              </p>
+              <div className="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/80?img=32" alt="Ananya" className="w-11 h-11 rounded-full object-cover" />
+                <div>
+                  <p className="font-bold text-[#111827] text-sm">Ananya Rao</p>
+                  <p className="text-xs text-[#6B7280]">Owner, Shells Bistro</p>
+                </div>
+              </div>
+            </div>
+            <div className="bg-[#fcf8f6] rounded-3xl p-8 border border-gray-100">
+              <Quote className="w-8 h-8 text-[#8B5CF6] mb-6" />
+              <p className="text-[#111827] font-medium leading-relaxed mb-6">
+                “I still take wine by the glass at the table. I tap it into their cart instead of walking it to a POS. The kitchen sees it on the same ticket as the QR order. No more ‘who added the extra naan?’”
+              </p>
+              <div className="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/80?img=12" alt="Joe" className="w-11 h-11 rounded-full object-cover" />
+                <div>
+                  <p className="font-bold text-[#111827] text-sm">Joe Martins</p>
+                  <p className="text-xs text-[#6B7280]">Head waiter, Zoomerr Kitchen</p>
+                </div>
+              </div>
+            </div>
+            <div className="bg-[#fcf8f6] rounded-3xl p-8 border border-gray-100">
+              <Quote className="w-8 h-8 text-[#10B981] mb-6" />
+              <p className="text-[#111827] font-medium leading-relaxed mb-6">
+                “We run two outlets. Enterprise lets us keep menus separate but still roll a coupon across both. Dedicated support actually answered when we added 40 poolside QRs in a week.”
+              </p>
+              <div className="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/80?img=47" alt="Priya" className="w-11 h-11 rounded-full object-cover" />
+                <div>
+                  <p className="font-bold text-[#111827] text-sm">Priya Mehta</p>
+                  <p className="text-xs text-[#6B7280]">F&amp;B director, hotel group</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -617,7 +965,11 @@ export function LandingPage() {
               { q: "Do I need to buy special hardware?", a: "No! The Admin App and Waiter App run seamlessly on any modern iOS or Android device. Your customers simply use their own smartphone cameras to scan the QR codes." },
               { q: "Do customers have to download an app?", a: "Not at all. Customers scan the QR code and are instantly taken to the lightning-fast web application built specifically for mobile browsers." },
               { q: "How long does setup take?", a: "You can be fully set up in less than 30 minutes. Just add your menu items, generate your QR codes, and you're ready to accept orders." },
-              { q: "Is internet connectivity required?", a: "Yes, both the restaurant devices and the customer devices require an active internet connection to synchronize orders in real-time." }
+              { q: "Is internet connectivity required?", a: "Yes, both the restaurant devices and the customer devices require an active internet connection to synchronize orders in real-time." },
+              { q: "Can waiters still take verbal orders?", a: "Yes. Direct order injection lets staff add items to the same digital cart the table already opened via QR — useful for specials, off-menu requests, or guests who prefer not to tap." },
+              { q: "What happens when a dish sells out?", a: "A manager 86s the item in the admin app. It disappears from every table QR immediately so guests never order something the kitchen cannot make." },
+              { q: "How do table QRs stay unique?", a: "Each table gets its own code tied to that session. Orders, waiter calls, and bills stay on the correct table even when the dining room is full." },
+              { q: "Which plan should I start with?", a: "Cafés with up to 10 tables usually start on Basic. Full-service rooms that need waiter apps, unlimited tables, staff, and coupons typically choose Pro. Chains and hotels should talk to us about Enterprise." }
             ].map((faq, i) => (
               <div 
                 key={i} 
@@ -628,7 +980,7 @@ export function LandingPage() {
                   <h4 className="text-lg font-bold text-[#111827]">{faq.q}</h4>
                   <ChevronDown className={`w-5 h-5 text-[#6B7280] transition-transform duration-300 ${faqOpen === i ? 'rotate-180 text-[#F26B3A]' : ''}`} />
                 </div>
-                <div className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${faqOpen === i ? 'max-h-40 pb-6 opacity-100' : 'max-h-0 opacity-0'}`}>
+                <div className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${faqOpen === i ? 'max-h-56 pb-6 opacity-100' : 'max-h-0 opacity-0'}`}>
                   <p className="text-[#4B5563] border-t border-gray-100 pt-4">
                     {faq.a}
                   </p>
