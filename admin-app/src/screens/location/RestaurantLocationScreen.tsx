@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
-import MapView, { Region } from 'react-native-maps';
+import MapView, { Region, UrlTile } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { Stack, useRouter } from 'expo-router';
 import { ArrowLeft, Minus, Plus } from 'lucide-react-native';
@@ -67,10 +67,16 @@ export default function RestaurantLocationScreen() {
     <Stack.Screen options={{ headerShown: false }} />
     <View style={{ paddingTop: Math.max(insets.top, 20) + 8, paddingHorizontal: 18, paddingBottom: 12, backgroundColor: '#FFF', flexDirection: 'row', alignItems: 'center' }}>
       <TouchableOpacity onPress={() => router.back()} style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: '#F3F4F6', alignItems: 'center', justifyContent: 'center', marginRight: 12 }}><ArrowLeft size={21} color="#111827" /></TouchableOpacity>
-      <View><Text style={{ fontSize: 21, fontWeight: '900', color: '#111827' }}>Restaurant location</Text><Text style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>Move the map under the pointer</Text></View>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 21, fontWeight: '900', color: '#111827' }}>Restaurant location</Text>
+        <Text style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>Move the map under the pointer</Text>
+        <Text style={{ fontSize: 12, color: '#1E40AF', marginTop: 6, lineHeight: 17 }}>Set the pin precisely at your restaurant’s entrance or dining area. This location verifies customers scanning your QR code.</Text>
+      </View>
     </View>
     <View style={{ flex: 1, position: 'relative' }}>
-      <MapView ref={mapRef} style={{ flex: 1 }} initialRegion={region} onRegionChangeComplete={setRegion} showsUserLocation zoomEnabled rotateEnabled scrollEnabled />
+      <MapView ref={mapRef} style={{ flex: 1 }} mapType="none" initialRegion={region} onRegionChangeComplete={setRegion} showsUserLocation zoomEnabled rotateEnabled scrollEnabled>
+        <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
+      </MapView>
       <View pointerEvents="none" style={{ position: 'absolute', top: '50%', left: '50%', marginLeft: -18, marginTop: -36 }}><Text style={{ fontSize: 36 }}>📍</Text></View>
       <View style={{ position: 'absolute', right: 16, top: 18, borderRadius: 12, overflow: 'hidden', backgroundColor: '#FFF', elevation: 5 }}><TouchableOpacity onPress={() => zoom(1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}><Plus size={22} color="#111827" /></TouchableOpacity><TouchableOpacity onPress={() => zoom(-1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}><Minus size={22} color="#111827" /></TouchableOpacity></View>
       <View style={{ position: 'absolute', left: 18, right: 18, bottom: Math.max(insets.bottom, 18), backgroundColor: '#FFF', borderRadius: 22, padding: 16, elevation: 7 }}>

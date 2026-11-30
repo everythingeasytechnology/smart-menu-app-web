@@ -12,7 +12,7 @@ import {
   ActivityIndicator,
   Modal,
 } from "react-native";
-import MapView, { Marker, Region } from "react-native-maps";
+import MapView, { Marker, Region, UrlTile } from "react-native-maps";
 import * as Location from "expo-location";
 import CountryPicker, { CountryCode } from "react-native-country-picker-modal";
 import { useRouter } from "expo-router";
@@ -549,7 +549,7 @@ export default function SignupScreen() {
                 <Text
                   style={{ color: "#1E40AF", fontSize: 13, lineHeight: 19 }}
                 >
-                  Used to verify customers scanning your restaurant QR code.
+                  Please set the pin precisely at your restaurant’s entrance or dining location. This location is used to verify customers scanning your QR code, so confirm it is accurate before continuing.
                 </Text>
               </View>
               {locationPermissionDenied && (
@@ -587,7 +587,9 @@ export default function SignupScreen() {
                   scrollEnabled
                   showsUserLocation={locationGranted}
                   showsMyLocationButton={locationGranted}
+                  mapType="none"
                 >
+                  <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
                   <Marker
                     coordinate={{
                       latitude: mapRegion.latitude,
@@ -1396,7 +1398,10 @@ export default function SignupScreen() {
               zoomControlEnabled={false}
               rotateEnabled
               scrollEnabled
-            />
+              mapType="none"
+            >
+              <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
+            </MapView>
             <View
               pointerEvents="none"
               style={{
