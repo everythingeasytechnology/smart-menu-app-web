@@ -77,15 +77,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=1" },
-      { title: "Rominus Pizza And Burger — Order Online" },
+      { title: "Smart Menu — Order Online" },
       {
         name: "description",
-        content: "Order pizzas, burgers and desserts from Rominus with instant coupon savings.",
+        content: "Browse the menu, place orders, and enjoy a seamless restaurant dining experience with Smart Menu.",
       },
-      { property: "og:title", content: "Rominus Pizza And Burger — Order Online" },
+      { property: "og:title", content: "Smart Menu — Order Online" },
       {
         property: "og:description",
-        content: "Order pizzas, burgers and desserts from Rominus with instant coupon savings.",
+        content: "Browse the menu and place your restaurant order with Smart Menu.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -102,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/smart-menu-splash.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,

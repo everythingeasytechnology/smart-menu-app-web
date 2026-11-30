@@ -119,6 +119,10 @@ export default function ProfileScreen() {
           <ChevronRight size={20} color="#9CA3AF" />
         </TouchableOpacity>
 
+        <TouchableOpacity onPress={() => router.push('/about')} style={{ alignItems: 'center', marginTop: 24, marginBottom: 8 }}>
+          <Text style={{ fontSize: 14, color: theme.colors.accent, fontWeight: '600' }}>About Everything Easy Technology</Text>
+        </TouchableOpacity>
+
       </ScrollView>
 
       {/* Logout Confirmation Modal */}

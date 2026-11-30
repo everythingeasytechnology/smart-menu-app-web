@@ -11,12 +11,12 @@ import { CouponSkeleton } from "@/components/CouponSkeleton";
 export const Route = createFileRoute("/$tableId/coupons")({
   head: () => ({
     meta: [
-      { title: "Apply Coupon — Rominus Pizza And Burger" },
+      { title: "Apply Coupon — Smart Menu" },
       {
         name: "description",
-        content: "Pick the best coupon for your Rominus order and save instantly at checkout.",
+        content: "Pick the best coupon and save instantly at checkout with Smart Menu.",
       },
-      { property: "og:title", content: "Apply Coupon — Rominus Pizza And Burger" },
+      { property: "og:title", content: "Apply Coupon — Smart Menu" },
       {
         property: "og:description",
         content: "Pick the best coupon for your order and save instantly.",

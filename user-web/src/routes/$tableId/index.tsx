@@ -17,10 +17,10 @@ import { useMenuData } from "@/lib/api";
 export const Route = createFileRoute("/$tableId/")({
   head: () => ({
     meta: [
-      { title: "Rominus Pizza And Burger — Menu" },
+      { title: "Smart Menu — Menu" },
       {
         name: "description",
-        content: "Browse the full Rominus menu: pizzas, garlic breads, burgers and desserts.",
+        content: "Browse the restaurant menu and order with Smart Menu.",
       },
     ],
   }),

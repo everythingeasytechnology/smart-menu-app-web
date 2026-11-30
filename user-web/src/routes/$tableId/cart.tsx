@@ -23,12 +23,12 @@ import { QtyStepper } from "@/components/QtyStepper";
 export const Route = createFileRoute("/$tableId/cart")({
   head: () => ({
     meta: [
-      { title: "Your Cart — Rominus Pizza And Burger" },
+      { title: "Your Cart — Smart Menu" },
       {
         name: "description",
-        content: "Review your Rominus order, apply coupons and choose a delivery type before you pay.",
+        content: "Review your order, apply coupons, and complete checkout with Smart Menu.",
       },
-      { property: "og:title", content: "Your Cart — Rominus Pizza And Burger" },
+      { property: "og:title", content: "Your Cart — Smart Menu" },
       {
         property: "og:description",
         content: "Review your order, apply coupons and pick a delivery type.",
@@ -51,6 +51,15 @@ function CartPage() {
   const [celebrate, setCelebrate] = useState<{ code: string; amount: number } | null>(null);
   const [showCheckout, setShowCheckout] = useState(false);
   const [form] = Form.useForm();
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("rominus-active-order-customer");
+      if (raw) form.setFieldsValue(JSON.parse(raw));
+    } catch {
+      /* ignore storage errors */
+    }
+  }, [form]);
 
   const placeOrderMutation = useMutation({
     mutationFn: async (values: any) => {

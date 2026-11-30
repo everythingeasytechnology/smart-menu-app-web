@@ -28,9 +28,12 @@ export default function OrdersScreen() {
   const insets = useSafeAreaInsets();
   
   const token = useSelector((state: RootState) => state.auth.token);
+  const business = useSelector((state: RootState) => state.auth.business);
+  const user = useSelector((state: RootState) => state.auth.user);
   const [orders, setOrders] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
+  const [showLocationModal, setShowLocationModal] = useState(false);
   const [versionValidated, setVersionValidated] = useState(false);
 
   const verifyVersion = async () => {
@@ -87,6 +90,22 @@ export default function OrdersScreen() {
     }
   }, [token]);
 
+  const checkRestaurantLocation = useCallback(async () => {
+    const businessId = business?.id || user?.business_id;
+    if (!token || !businessId) return;
+    try {
+      const response = await fetch(`https://smartmenu.everythingeasy.in/api/v1/businesses/${businessId}/location`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      });
+      const result = await response.json();
+      const latitude = result.data?.latitude;
+      const longitude = result.data?.longitude;
+      setShowLocationModal(!(result.success && latitude !== null && latitude !== undefined && longitude !== null && longitude !== undefined));
+    } catch (error) {
+      console.error('Restaurant location check failed:', error);
+    }
+  }, [token, business?.id, user?.business_id]);
+
   useFocusEffect(
     useCallback(() => {
       let interval: NodeJS.Timeout | null = null;
@@ -99,6 +118,7 @@ export default function OrdersScreen() {
       }
 
       // If version is valid, proceed with fetching orders
+      checkRestaurantLocation();
       fetchOrders(true);
       interval = setInterval(() => {
         fetchOrders(false);
@@ -108,7 +128,7 @@ export default function OrdersScreen() {
         if (interval) clearInterval(interval);
         setVersionValidated(false);
       };
-    }, [token, fetchOrders, versionValidated])
+    }, [token, fetchOrders, versionValidated, checkRestaurantLocation])
   );
 
   const filteredOrders = orders.filter(order => {
@@ -380,6 +400,23 @@ export default function OrdersScreen() {
           )}
         </ScrollView>
       )}
+
+      <Modal visible={showLocationModal} transparent animationType="fade" onRequestClose={() => setShowLocationModal(false)}>
+        <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+          <View style={{ backgroundColor: '#FFFFFF', borderRadius: 24, padding: 24, width: '100%', alignItems: 'center' }}>
+            <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: '#FFF7ED', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+              <MaterialIcons name="location-on" size={34} color="#EA580C" />
+            </View>
+            <Text style={{ fontSize: 21, fontWeight: '800', color: '#111827', textAlign: 'center', marginBottom: 10 }}>Add your restaurant location</Text>
+            <Text style={{ fontSize: 15, lineHeight: 22, color: '#6B7280', textAlign: 'center', marginBottom: 22 }}>
+              Your restaurant location is not set yet. Add it to help verify customers when they scan your QR code.
+            </Text>
+            <TouchableOpacity onPress={() => { setShowLocationModal(false); router.push('/location-update'); }} style={{ width: '100%', height: 52, borderRadius: 16, backgroundColor: '#EA580C', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>
+              <Text style={{ color: '#FFFFFF', fontSize: 16, fontWeight: '800' }}>Open map</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
       {/* Custom Update Modal */}
       <Modal visible={showUpdateModal} transparent animationType="fade">

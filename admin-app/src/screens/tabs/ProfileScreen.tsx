@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Image, Platform, Modal } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Image, Platform, Modal, Linking } from 'react-native';
 import { useRouter, Stack, useFocusEffect } from 'expo-router';
-import { Store, Users, BarChart3, Star, Settings, ChevronRight, Edit2, ShieldCheck, FileText, IndianRupee, Calendar, LogOut, User as UserIcon } from 'lucide-react-native';
+import { Store, Users, BarChart3, Star, Settings, ChevronRight, Edit2, ShieldCheck, FileText, IndianRupee, Calendar, LogOut, User as UserIcon, ExternalLink, CircleHelp, MapPin } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch, useSelector } from 'react-redux';
@@ -71,6 +71,24 @@ export default function ProfileScreen() {
       bg: '#F3E8FF', 
       color: '#9333EA',
       onPress: () => router.push('/')
+    },
+    {
+      id: 5,
+      title: 'Update Location',
+      subtitle: 'Set or update your restaurant location for QR verification',
+      icon: MapPin,
+      bg: '#FCE7F3',
+      color: '#DB2777',
+      onPress: () => router.push('/location-update')
+    },
+    {
+      id: 4,
+      title: 'Help & Support',
+      subtitle: 'Create a ticket or chat with our support team',
+      icon: CircleHelp,
+      bg: '#E0F2FE',
+      color: '#0284C7',
+      onPress: () => router.push('/support')
     },
   
   ];
@@ -195,6 +213,26 @@ export default function ProfileScreen() {
             <Text style={{ fontSize: 12, color: '#6B7280' }}>Sign out from your account</Text>
           </View>
           <ChevronRight size={20} color="#9CA3AF" />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => Linking.openURL('https://smartmenu.everythingeasy.in')}
+          activeOpacity={0.85}
+          style={{ backgroundColor: '#FFF7ED', borderRadius: 20, padding: 18, borderWidth: 1, borderColor: '#FED7AA', marginTop: 24, marginBottom: 0, flexDirection: 'row', alignItems: 'center' }}
+        >
+          <View style={{ width: 46, height: 46, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', marginRight: 14 }}>
+            <ExternalLink size={21} color="#EA580C" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: '#9A3412', marginBottom: 4 }}>Manage your business online</Text>
+            <Text style={{ fontSize: 12, lineHeight: 18, color: '#7C2D12' }}>Access the web admin dashboard to manage orders, reports, menus, tables and more.</Text>
+            <Text style={{ fontSize: 13, fontWeight: '800', color: '#EA580C', marginTop: 8 }}>Open Web Admin</Text>
+          </View>
+          <ChevronRight size={20} color="#EA580C" />
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => router.push('/about')} style={{ alignItems: 'center', marginTop: 24, marginBottom: 8 }}>
+          <Text style={{ fontSize: 14, color: theme.colors.accent, fontWeight: '600' }}>About Everything Easy Technology</Text>
         </TouchableOpacity>
 
       </ScrollView>
