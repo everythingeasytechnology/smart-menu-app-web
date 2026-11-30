@@ -2,7 +2,7 @@
   "expo": {
     "name": "Smart Menu",
     "slug": "everythingeasy-smartmenu",
-    "version": "4.0.0",
+    "version": "5.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo.png",
     "scheme": "smartmenu",
@@ -17,7 +17,7 @@
       "supportsTablet": true
     },
     "android": {
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/logo.png",
         "backgroundColor": "#ffffff"
