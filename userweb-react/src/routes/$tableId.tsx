@@ -29,17 +29,22 @@ function LocationGate({ children, tableId }: { children: ReactNode; tableId: str
 
   const verifyLocation = useCallback(async () => {
     if (!navigator.geolocation) {
+      console.error("[LocationGate] Browser geolocation is not supported");
       setStatus("unsupported");
       return;
     }
 
     setStatus("checking");
+    console.log("[LocationGate] Requesting current device location...");
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/service-points/code/${encodeURIComponent(tableId)}/business-location`);
       const result = await response.json();
       const latitude = Number(result.data?.latitude);
       const longitude = Number(result.data?.longitude);
+      console.log("[LocationGate] Service point code:", tableId);
+      console.log("[LocationGate] Restaurant API location:", { latitude, longitude, response: result });
       if (!result.success || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        console.error("[LocationGate] Restaurant location is missing or invalid", result);
         setStatus("location-error");
         return;
       }
@@ -47,13 +52,30 @@ function LocationGate({ children, tableId }: { children: ReactNode; tableId: str
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const currentDistance = distanceBetweenMeters(position.coords.latitude, position.coords.longitude, latitude, longitude);
+          console.log("[LocationGate] Customer device location:", {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: position.coords.accuracy,
+          });
+          console.log("[LocationGate] My current location:", {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          });
+          console.log("[LocationGate] Distance from restaurant (meters):", currentDistance);
           setDistance(Math.round(currentDistance));
           setStatus(currentDistance <= 100 ? "verified" : "outside");
         },
-        () => setStatus("denied"),
+        (error) => {
+          console.error("[LocationGate] Unable to get current device location:", {
+            code: error.code,
+            message: error.message,
+          });
+          setStatus(error.code === 1 ? "denied" : "location-error");
+        },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
       );
-    } catch {
+    } catch (error) {
+      console.error("[LocationGate] Location verification request failed:", error);
       setStatus("location-error");
     }
   }, [tableId]);
@@ -78,7 +100,7 @@ function LocationGate({ children, tableId }: { children: ReactNode; tableId: str
         : status === "unsupported"
           ? "This browser does not support location access. Please open the menu on a mobile browser."
           : status === "location-error"
-            ? "Restaurant location is not available for this table. Please contact the restaurant team."
+            ? "This QR code is not linked to a restaurant location yet. Please ask the restaurant team to update the service-point location and try again."
           : status === "checking"
             ? "Please wait while we get your location and verify that you are at the restaurant."
             : "Please allow location access in your browser settings, then try again.";

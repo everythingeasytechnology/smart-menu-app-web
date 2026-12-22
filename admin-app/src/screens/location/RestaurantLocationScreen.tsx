@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Text, TouchableOpacity, View } from 'react-native';
-import MapView, { Region, UrlTile } from 'react-native-maps';
+import MapView, { PROVIDER_GOOGLE, Region } from 'react-native-maps';
 import * as Location from 'expo-location';
 import { Stack, useRouter } from 'expo-router';
 import { ArrowLeft, Minus, Plus } from 'lucide-react-native';
@@ -14,16 +14,17 @@ export default function RestaurantLocationScreen() {
   const insets = useSafeAreaInsets();
   const token = useSelector((state: RootState) => state.auth.token);
   const mapRef = useRef<MapView>(null);
-  const [region, setRegion] = useState<Region>({ latitude: 30.3165, longitude: 78.0322, latitudeDelta: 0.001, longitudeDelta: 0.001 });
+  const [region, setRegion] = useState<Region>({ latitude: 30.3165, longitude: 78.0322, latitudeDelta: 0.00025, longitudeDelta: 0.00025 });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     Location.requestForegroundPermissionsAsync().then(async ({ status }) => {
       if (status !== 'granted') return;
       const current = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-      const nextRegion = { latitude: current.coords.latitude, longitude: current.coords.longitude, latitudeDelta: 0.001, longitudeDelta: 0.001 };
+      const nextRegion = { latitude: current.coords.latitude, longitude: current.coords.longitude, latitudeDelta: 0.00025, longitudeDelta: 0.00025 };
       setRegion(nextRegion);
       mapRef.current?.animateToRegion(nextRegion, 500);
+      mapRef.current?.animateCamera({ center: { latitude: current.coords.latitude, longitude: current.coords.longitude }, zoom: 18 }, { duration: 600 });
     }).catch(() => undefined);
   }, []);
 
@@ -74,11 +75,10 @@ export default function RestaurantLocationScreen() {
       </View>
     </View>
     <View style={{ flex: 1, position: 'relative' }}>
-      <MapView ref={mapRef} style={{ flex: 1 }} mapType="none" initialRegion={region} onRegionChangeComplete={setRegion} showsUserLocation zoomEnabled rotateEnabled scrollEnabled>
-        <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
+      <MapView provider={PROVIDER_GOOGLE} ref={mapRef} style={{ flex: 1 }} initialRegion={region} onRegionChangeComplete={setRegion} showsUserLocation zoomEnabled rotateEnabled scrollEnabled>
       </MapView>
       <View pointerEvents="none" style={{ position: 'absolute', top: '50%', left: '50%', marginLeft: -18, marginTop: -36 }}><Text style={{ fontSize: 36 }}>📍</Text></View>
-      <View style={{ position: 'absolute', right: 16, top: 18, borderRadius: 12, overflow: 'hidden', backgroundColor: '#FFF', elevation: 5 }}><TouchableOpacity onPress={() => zoom(1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}><Plus size={22} color="#111827" /></TouchableOpacity><TouchableOpacity onPress={() => zoom(-1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}><Minus size={22} color="#111827" /></TouchableOpacity></View>
+      <View style={{ position: 'absolute', right: 16, bottom: 150, borderRadius: 12, overflow: 'hidden', backgroundColor: '#FFF', elevation: 5 }}><TouchableOpacity onPress={() => zoom(1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: '#E5E7EB' }}><Plus size={22} color="#111827" /></TouchableOpacity><TouchableOpacity onPress={() => zoom(-1)} style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}><Minus size={22} color="#111827" /></TouchableOpacity></View>
       <View style={{ position: 'absolute', left: 18, right: 18, bottom: Math.max(insets.bottom, 18), backgroundColor: '#FFF', borderRadius: 22, padding: 16, elevation: 7 }}>
         <Text style={{ textAlign: 'center', color: '#6B7280', fontSize: 13, marginBottom: 12 }}>Latitude: {region.latitude.toFixed(6)}  •  Longitude: {region.longitude.toFixed(6)}</Text>
         <TouchableOpacity disabled={saving} onPress={updateLocation} style={{ height: 52, borderRadius: 16, backgroundColor: theme.colors.accent, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.6 : 1 }}><Text style={{ color: '#FFF', fontSize: 16, fontWeight: '800' }}>{saving ? 'Updating...' : 'Update location'}</Text></TouchableOpacity>

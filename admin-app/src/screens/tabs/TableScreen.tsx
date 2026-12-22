@@ -11,6 +11,7 @@ import {
   Alert,
   ActivityIndicator,
   Linking,
+  useWindowDimensions,
 } from "react-native";
 import {
   Plus,
@@ -51,6 +52,14 @@ type Table = {
 };
 
 export default function TableScreen() {
+  const { width: screenWidth } = useWindowDimensions();
+  const actionButtonSize = Math.max(26, Math.min(36, screenWidth * 0.08));
+  const actionIconSize = Math.max(14, Math.min(19, actionButtonSize * 0.5));
+  const smallScreen = screenWidth < 390;
+  const cardPadding = smallScreen ? 10 : 16;
+  const tableNameSize = smallScreen ? 11 : 15;
+  const seatsTextSize = smallScreen ? 10 : 13;
+  const statusTextSize = smallScreen ? 9 : 12;
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const token = useSelector((state: RootState) => state.auth.token);
@@ -233,7 +242,7 @@ export default function TableScreen() {
         style={{
           flex: 1,
           margin: 8,
-          padding: 16,
+          padding: cardPadding,
           backgroundColor: "#FFFFFF",
           borderRadius: 24,
           borderWidth: 1,
@@ -264,7 +273,7 @@ export default function TableScreen() {
           >
             <Text
               style={{
-                fontSize: 10,
+              fontSize: smallScreen ? 7 : 10,
                 fontWeight: "800",
                 textTransform: "uppercase",
                 color: isEmpty ? "#15803D" : "#C2410C",
@@ -274,32 +283,32 @@ export default function TableScreen() {
             </Text>
           </View>
 
-          <View style={{ flexDirection: "row", gap: 6 }}>
+          <View style={{ flexDirection: "row", gap: Math.max(4, actionButtonSize * 0.15) }}>
             <TouchableOpacity
               onPress={() => openEditModal(item)}
               style={{
-                width: 39,
-                height: 39,
-                borderRadius: 16,
+                width: actionButtonSize,
+                height: actionButtonSize,
+                borderRadius: actionButtonSize * 0.4,
                 backgroundColor: "#F3F4F6",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Edit2 size={20} color="#4B5563" />
+              <Edit2 size={actionIconSize} color="#4B5563" />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => openQrModal(item)}
               style={{
-                width: 39,
-                height: 39,
-                borderRadius: 16,
+                width: actionButtonSize,
+                height: actionButtonSize,
+                borderRadius: actionButtonSize * 0.4,
                 backgroundColor: "#F3F4F6",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <QrCode size={20} color="#4B5563" />
+              <QrCode size={actionIconSize} color="#4B5563" />
             </TouchableOpacity>
           </View>
         </View>
@@ -330,7 +339,7 @@ export default function TableScreen() {
           </View>
           <Text
             style={{
-              fontSize: 15,
+              fontSize: tableNameSize,
               fontWeight: "800",
               color: "#111827",
               marginBottom: 6,
@@ -349,7 +358,7 @@ export default function TableScreen() {
             }}
           >
             <Users size={14} color="#6B7280" style={{ marginRight: 6 }} />
-            <Text style={{ fontSize: 13, color: "#4B5563", fontWeight: "700" }}>
+            <Text style={{ fontSize: seatsTextSize, color: "#4B5563", fontWeight: "700" }}>
               {item.seats} Seats
             </Text>
           </View>
@@ -366,7 +375,7 @@ export default function TableScreen() {
         >
           <Text
             style={{
-              fontSize: 12,
+              fontSize: statusTextSize,
               fontWeight: "600",
               color: isEmpty ? "#16A34A" : "#EA580C",
             }}

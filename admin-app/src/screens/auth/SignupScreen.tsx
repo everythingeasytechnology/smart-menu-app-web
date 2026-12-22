@@ -12,7 +12,7 @@ import {
   ActivityIndicator,
   Modal,
 } from "react-native";
-import MapView, { Marker, Region, UrlTile } from "react-native-maps";
+import MapView, { Marker, PROVIDER_GOOGLE, Region } from "react-native-maps";
 import * as Location from "expo-location";
 import CountryPicker, { CountryCode } from "react-native-country-picker-modal";
 import { useRouter } from "expo-router";
@@ -53,8 +53,8 @@ export default function SignupScreen() {
   const [mapRegion, setMapRegion] = useState<Region>({
     latitude: 30.3165,
     longitude: 78.0322,
-    latitudeDelta: 0.001,
-    longitudeDelta: 0.001,
+    latitudeDelta: 0.00025,
+    longitudeDelta: 0.00025,
   });
   const [locationGranted, setLocationGranted] = useState(false);
   const [locationPermissionDenied, setLocationPermissionDenied] =
@@ -150,11 +150,14 @@ export default function SignupScreen() {
         const currentRegion = {
           latitude: current.coords.latitude,
           longitude: current.coords.longitude,
-          latitudeDelta: 0.001,
-          longitudeDelta: 0.001,
+          latitudeDelta: 0.00025,
+          longitudeDelta: 0.00025,
         };
         setMapRegion(currentRegion);
         miniMapRef.current?.animateToRegion(currentRegion, 600);
+        miniMapRef.current?.animateCamera({ center: { latitude: current.coords.latitude, longitude: current.coords.longitude }, zoom: 18 }, { duration: 700 });
+        fullMapRef.current?.animateToRegion(currentRegion, 600);
+        fullMapRef.current?.animateCamera({ center: { latitude: current.coords.latitude, longitude: current.coords.longitude }, zoom: 18 }, { duration: 700 });
       })
       .catch(() => undefined);
   }, [step]);
@@ -577,6 +580,7 @@ export default function SignupScreen() {
                 }}
               >
                 <MapView
+                  provider={PROVIDER_GOOGLE}
                   ref={miniMapRef}
                   style={{ flex: 1 }}
                   initialRegion={mapRegion}
@@ -587,9 +591,7 @@ export default function SignupScreen() {
                   scrollEnabled
                   showsUserLocation={locationGranted}
                   showsMyLocationButton={locationGranted}
-                  mapType="none"
                 >
-                  <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
                   <Marker
                     coordinate={{
                       latitude: mapRegion.latitude,
@@ -1388,6 +1390,7 @@ export default function SignupScreen() {
           </View>
           <View style={{ flex: 1, position: "relative" }}>
             <MapView
+              provider={PROVIDER_GOOGLE}
               ref={fullMapRef}
               style={{ flex: 1 }}
               initialRegion={mapRegion}
@@ -1398,9 +1401,7 @@ export default function SignupScreen() {
               zoomControlEnabled={false}
               rotateEnabled
               scrollEnabled
-              mapType="none"
             >
-              <UrlTile urlTemplate="https://tile.openstreetmap.de/{z}/{x}/{y}.png" maximumZ={19} flipY={false} />
             </MapView>
             <View
               pointerEvents="none"
@@ -1418,7 +1419,7 @@ export default function SignupScreen() {
               style={{
                 position: "absolute",
                 right: 16,
-                top: 20,
+                bottom: 190,
                 borderRadius: 12,
                 overflow: "hidden",
                 backgroundColor: "#FFFFFF",

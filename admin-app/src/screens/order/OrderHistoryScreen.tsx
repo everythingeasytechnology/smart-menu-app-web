@@ -15,6 +15,7 @@ export default function OrderHistoryScreen() {
   const insets = useSafeAreaInsets();
   
   const token = useSelector((state: RootState) => state.auth.token);
+  const currencySymbol = useSelector((state: RootState) => state.currency.symbol);
   const [orders, setOrders] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -162,7 +163,7 @@ export default function OrderHistoryScreen() {
                                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', paddingRight: 8 }}>
                                   <Text style={{ fontSize: 14, fontWeight: '600', color: '#111827' }} numberOfLines={1}>{item.quantity}x {item.item_name} {item.variant_label ? `(${item.variant_label})` : ''}</Text>
                                 </View>
-                                <Text style={{ fontSize: 14, fontWeight: '700', color: '#64748B' }}>₹{item.total}</Text>
+                                <Text style={{ fontSize: 14, fontWeight: '700', color: '#64748B' }}>{currencySymbol}{item.total}</Text>
                               </View>
                             </View>
                           );
@@ -183,7 +184,7 @@ export default function OrderHistoryScreen() {
                     <View>
                       <Text style={{ fontSize: 13, fontWeight: '600', color: '#9CA3AF', marginBottom: 2 }}>Total Amount</Text>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111827' }}>₹{order.total}</Text>
+                        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111827' }}>{currencySymbol}{order.total}</Text>
                         <View style={{ backgroundColor: '#F3F4F6', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, marginLeft: 8 }}>
                           <Text style={{ color: '#4B5563', fontSize: 12, fontWeight: '600', textTransform: 'capitalize' }}>{order.payment_status}</Text>
                         </View>

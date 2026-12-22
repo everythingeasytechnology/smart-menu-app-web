@@ -4,6 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Provider, useDispatch } from "react-redux";
 import { store } from "../src/redux/store";
 import { setCredentials, setInitialized } from "../src/redux/authSlice";
+import { setCurrencySymbol } from "../src/redux/currencySlice";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import { View, ActivityIndicator } from "react-native";
@@ -26,6 +27,20 @@ function InitialLayout() {
             business: session.business,
             token: session.token
           }));
+          const savedCurrency = await AsyncStorage.getItem('@currency_symbol');
+          if (savedCurrency) dispatch(setCurrencySymbol(savedCurrency));
+          try {
+            const currencyResponse = await fetch('https://smartmenu.everythingeasy.in/api/v1/business/currency-symbol', {
+              headers: { Authorization: `Bearer ${session.token}`, Accept: 'application/json' },
+            });
+            const currencyResult = await currencyResponse.json();
+            if (currencyResult.success && currencyResult.data?.currency_symbol) {
+              dispatch(setCurrencySymbol(currencyResult.data.currency_symbol));
+              await AsyncStorage.setItem('@currency_symbol', currencyResult.data.currency_symbol);
+            }
+          } catch (currencyError) {
+            console.error('Currency symbol fetch failed:', currencyError);
+          }
           dispatch(setInitialized(true));
           
           // Auto redirect to home if currently at root or inside auth

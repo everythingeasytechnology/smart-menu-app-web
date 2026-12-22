@@ -8,7 +8,10 @@ import { useExpoPushToken } from '../../hooks/usePushNotifications';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RootState } from '../../redux/store';
+import { setCurrencySymbol } from '../../redux/currencySlice';
 
 const { width } = Dimensions.get('window');
 
@@ -28,6 +31,8 @@ export default function OrdersScreen() {
   const insets = useSafeAreaInsets();
   
   const token = useSelector((state: RootState) => state.auth.token);
+  const dispatch = useDispatch();
+  const currencySymbol = useSelector((state: RootState) => state.currency.symbol);
   const business = useSelector((state: RootState) => state.auth.business);
   const user = useSelector((state: RootState) => state.auth.user);
   const [orders, setOrders] = useState<any[]>([]);
@@ -35,6 +40,22 @@ export default function OrdersScreen() {
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [versionValidated, setVersionValidated] = useState(false);
+
+  const fetchCurrencySymbol = useCallback(async () => {
+    if (!token) return;
+    try {
+      const response = await fetch('https://smartmenu.everythingeasy.in/api/v1/business/currency-symbol', {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+      });
+      const result = await response.json();
+      if (result.success && result.data?.currency_symbol) {
+        dispatch(setCurrencySymbol(result.data.currency_symbol));
+        await AsyncStorage.setItem('@currency_symbol', result.data.currency_symbol);
+      }
+    } catch (error) {
+      console.error('Currency symbol fetch failed:', error);
+    }
+  }, [token, dispatch]);
 
   const verifyVersion = async () => {
     const appVersion = Constants.expoConfig?.version || (Constants.manifest as any)?.version || null;
@@ -119,6 +140,7 @@ export default function OrdersScreen() {
 
       // If version is valid, proceed with fetching orders
       checkRestaurantLocation();
+      fetchCurrencySymbol();
       fetchOrders(true);
       interval = setInterval(() => {
         fetchOrders(false);
@@ -128,7 +150,7 @@ export default function OrdersScreen() {
         if (interval) clearInterval(interval);
         setVersionValidated(false);
       };
-    }, [token, fetchOrders, versionValidated, checkRestaurantLocation])
+    }, [token, fetchOrders, versionValidated, checkRestaurantLocation, fetchCurrencySymbol])
   );
 
   const filteredOrders = orders.filter(order => {
@@ -362,7 +384,7 @@ export default function OrdersScreen() {
                                     </View>
                                   )}
                                 </View>
-                                <Text style={{ fontSize: 14, fontWeight: '700', color: '#64748B' }}>₹{item.total}</Text>
+                                <Text style={{ fontSize: 14, fontWeight: '700', color: '#64748B' }}>{currencySymbol}{item.total}</Text>
                               </View>
                             </View>
                           );
@@ -383,7 +405,7 @@ export default function OrdersScreen() {
                     <View>
                       <Text style={{ fontSize: 13, fontWeight: '600', color: '#9CA3AF', marginBottom: 2 }}>Total Amount</Text>
                       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111827' }}>₹{order.total}</Text>
+                        <Text style={{ fontSize: 18, fontWeight: '800', color: '#111827' }}>{currencySymbol}{order.total}</Text>
                         <View style={{ backgroundColor: '#F3F4F6', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, marginLeft: 8 }}>
                           <Text style={{ color: '#4B5563', fontSize: 12, fontWeight: '600', textTransform: 'capitalize' }}>{order.payment_status}</Text>
                         </View>
